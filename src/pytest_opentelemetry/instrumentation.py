@@ -148,6 +148,12 @@ class PerTestOpenTelemetryPlugin:
         call: CallInfo[Any],
         report: TestReport,
     ) -> None:
+        # Teardown errors are already recorded on the ::teardown span by
+        # pytest_runtest_teardown. By the time this hook runs, the test's own
+        # span is current again.
+        if call.when == "teardown":
+            return
+
         excinfo = call.excinfo
         assert excinfo
         assert isinstance(excinfo.value, BaseException)
