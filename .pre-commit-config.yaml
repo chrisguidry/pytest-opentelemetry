@@ -27,15 +27,9 @@ repos:
         entry: uv run loq
         language: system
         pass_filenames: false
-      - id: pyright
-        name: pyright (pytest_opentelemetry package)
-        entry: uv run pyright --verifytypes pytest_opentelemetry --ignoreexternal
-        language: system
-        types: [python]
-        pass_filenames: false
-      - id: pyright
-        name: pyright (source and tests)
-        entry: uv run pyright
+      - id: ty
+        name: ty
+        entry: uv run ty check
         language: system
         types: [python]
         pass_filenames: false
