@@ -7,7 +7,7 @@ import pytest
 from _pytest.nodes import Item
 from opentelemetry import context, trace
 from opentelemetry.context.context import Context
-from opentelemetry.semconv._incubating.attributes.code_attributes import (  # pyright: ignore[reportMissingTypeStubs]
+from opentelemetry.semconv._incubating.attributes.code_attributes import (
     CODE_FILEPATH,
     CODE_FUNCTION,
     CODE_LINENO,
@@ -86,7 +86,7 @@ def record_error(span: Span, exception: BaseException | None) -> None:
     An exception that skips the test, or that says the test is expected to
     fail, is not an error."""
     if exception is None or isinstance(
-        exception, pytest.skip.Exception | pytest.xfail.Exception
+        exception, (pytest.skip.Exception, pytest.xfail.Exception)
     ):
         return
     span.record_exception(exception)

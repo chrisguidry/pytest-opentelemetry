@@ -21,7 +21,7 @@ from .items import ItemSpans, record_error, use_context
 from .provider import build_tracer_provider
 
 if TYPE_CHECKING:
-    from xdist.workermanage import (  # pyright: ignore[reportMissingTypeStubs]
+    from xdist.workermanage import (
         WorkerController,
     )
 
@@ -274,7 +274,7 @@ class XdistOpenTelemetryPlugin(OpenTelemetryPlugin):
     def pytest_collection(self, session: Session) -> Iterator[None]:
         # The controller hands collection to its workers, and each worker
         # records its own collection span under its own session span.
-        from xdist import (  # pyright: ignore[reportMissingTypeStubs]
+        from xdist import (
             is_xdist_controller,
         )
 
@@ -287,7 +287,7 @@ class XdistOpenTelemetryPlugin(OpenTelemetryPlugin):
         self, node: "WorkerController"
     ) -> None:  # pragma: no cover
         with trace.use_span(self.session_span, end_on_exit=False):
-            propagate.inject(node.workerinput)  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
+            propagate.inject(node.workerinput)
 
     def pytest_xdist_node_collection_finished(
         self, node: "WorkerController", ids: list[str]

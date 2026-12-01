@@ -41,9 +41,9 @@ dev = [
     "freezegun>=1.5.0",
     "loq>=0.1.0a3",
     "prek>=0.3.1",
-    "pyright>=1.1.408",
     "pytest-cov>=6.0.0",
     "pytest-xdist>=3.6.0",
+    "ty>=1",
 ]
 
 [project.urls]
@@ -79,9 +79,3 @@ omit = [
     "src/pytest_opentelemetry/__init__.py",
     "src/pytest_opentelemetry/plugin.py",
 ]
-
-[tool.pyright]
-include = ["src", "tests"]
-typeCheckingMode = "strict"
-venvPath = "."
-venv = ".venv"

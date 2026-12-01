@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from _pytest.fixtures import FixtureDef, SubRequest
 from _pytest.python import get_direct_param_fixture_func
-from opentelemetry.semconv._incubating.attributes.code_attributes import (  # pyright: ignore[reportMissingTypeStubs]
+from opentelemetry.semconv._incubating.attributes.code_attributes import (
     CODE_FILEPATH,
     CODE_FUNCTION,
     CODE_LINENO,

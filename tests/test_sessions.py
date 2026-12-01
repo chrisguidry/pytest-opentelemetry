@@ -93,7 +93,7 @@ def test_getting_trace_id_from_environment_variable(pytester: Pytester) -> None:
 def test_getting_trace_id_from_worker_input(pytester: Pytester) -> None:
     config = pytester.parseconfig()
     # pytest-xdist sets this attribute on the Config of each of its workers.
-    config.workerinput = {  # pyright: ignore[reportAttributeAccessIssue]
+    config.workerinput = {  # ty: ignore[missing-attribute]
         "traceparent": "00-1234567890abcdef1234567890abcdef-fedcba0987654321-01"
     }
     context = XdistOpenTelemetryPlugin.get_trace_parent(config)
